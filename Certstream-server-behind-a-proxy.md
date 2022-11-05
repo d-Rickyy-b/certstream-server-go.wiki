@@ -3,6 +3,8 @@ One reason might be to have certificate management separated from the actual app
 
 Below you'll find the configuration samples for popular webservers. Since certstream-server-go uses WebSockets, make sure to define the **"Upgrade"** and **"Connection"** headers as seen below.
 
+Note: In the examples the port 8080 is being used. Please make sure you set the interface and port to the values you configured in your `config.yml`.
+
 # nginx
 
 ```nginx
@@ -66,3 +68,24 @@ server {
   RewriteRule /(.*) http://127.0.0.1:8080/$1 [P,L]
 </VirtualHost>
 ```
+
+# Caddy
+
+```nginx
+subdomain.domain.com {
+    reverse_proxy 127.0.0.1:8080
+}
+```
+
+# Traefik
+```
+labels:
+    - "traefik.enable=true"
+    - "traefik.http.routers.certstream-server-go.rule=Host(`sub.domain.com`)"
+    - "traefik.http.routers.certstream-server-go.entrypoints=https"
+    - "traefik.http.routers.certstream-server-go.tls=true"
+    - "traefik.http.routers.certstream-server-go.tls.certresolver=myresolver"
+    - "traefik.http.services.certstream-server-go.loadBalancer.server.port=8080"
+```
+
+Make sure to setup the [certresolver](https://doc.traefik.io/traefik/routing/routers/#certresolver) in order to have traefik handle TLS certificates.
