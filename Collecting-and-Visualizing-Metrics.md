@@ -50,6 +50,15 @@ In the config.yml (certstream directory) you can enable the prometheus exporter 
 
 **certstream/config.yml:**
 ```yaml
+webserver:
+  listen_addr: "0.0.0.0"
+  listen_port: 8080
+  full_url: "/full-stream"
+  lite_url: "/"
+  domains_only_url: "/domains-only"
+  cert_path: ""
+  cert_key_path: ""
+
 prometheus:
   enabled: true
   listen_addr: "0.0.0.0"
@@ -120,6 +129,8 @@ The whole documentation can be found [here](https://grafana.com/docs/grafana/lat
 The final component is the `docker-compose.yml` file, which ties all of our services together into a single, manageable stack. You can find the [docker-compose.yml](https://github.com/d-Rickyy-b/certstream-server-go/blob/master/docker-compose.yml) in the root directory of this GitHub repository.
 
 `wget https://raw.githubusercontent.com/d-Rickyy-b/certstream-server-go/master/docker-compose.yml`
+
+Feel free to change the ports to your likings. A comprehensive guide on docker networking can be found in the official [docker docs](https://docs.docker.com/compose/networking/).
 
 To ensure stability, the image versions are pinned. If you wish to update a service (e.g. Grafana), simply update the version number in the image tag (image: grafana/grafana:9.3.1) and run the following command: docker-compose pull && docker-compose stop && docker-compose up --force-recreate --build -d && docker image prune. This will pull the new version and recreate the stack. Alternatively, you can update individual containers by stopping and recreating them individually.
 
