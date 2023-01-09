@@ -13,7 +13,7 @@ You should also have basic network/socket knowledge for setting up the listen ad
 ## Setting up the directories
 Let's begin by creating a new directory that'll hold our configuration and application data. 
 As an example we will use `/opt/prometheus-grafana` as the base directory.
-This directory will contain the docker-compose.yml file, as well as three config directories for application configuration files and two data directories used for backing up the data (prometheus db).
+This directory will contain the docker-compose.yml file, as well as three config directories for application configuration files and two data directories used for persisting and backing up the data (e.g. prometheus db).
 
 You can use these commands to create empty directories and config files:
 
@@ -39,7 +39,7 @@ The final directory layout should look something like this:
 
 ```
 
-Please ensure that the directories **have matching read, write, and execute permission**s for the users specified in the docker-compose.yml file. Alternatively, you may create individual users for each service and grant them specific permissions on the directories.
+Please ensure that the directories **have matching read, write, and execute permissions** for the users specified in the docker-compose.yml file. Alternatively, you may create individual users for each service and grant them specific permissions on the directories.
 
 ## Creating config files
 
@@ -48,11 +48,11 @@ The certstream config is probably the easiest. The full documentation on the con
 
 In the config.yml (certstream directory) you can enable the prometheus exporter in the config like so:
 
-**certstream/config.yml:**
+**certstream/config.yaml:**
 ```yaml
 webserver:
   listen_addr: "0.0.0.0"
-  listen_port: 8080
+  listen_port: 80
   full_url: "/full-stream"
   lite_url: "/"
   domains_only_url: "/domains-only"
@@ -62,11 +62,12 @@ webserver:
 prometheus:
   enabled: true
   listen_addr: "0.0.0.0"
-  listen_port: 8080
+  listen_port: 80
   metrics_url: "/metrics"
 ```
 
 Enter the interface and port for the /metrics endpoint. 
+When using docker, the interface and port are only used within the docker container.
 It is recommended to use 0.0.0.0 as the IP when running in a docker container. 
 Don't forget to also configure the port in the docker-compose.yml file. 
 If both prometheus and webserver are set to the same IP, a second port does not need to be configured. 
@@ -131,6 +132,8 @@ The final component is the `docker-compose.yml` file, which ties all of our serv
 `wget https://raw.githubusercontent.com/d-Rickyy-b/certstream-server-go/master/docker-compose.yml`
 
 Feel free to change the ports to your likings. A comprehensive guide on docker networking can be found in the official [docker docs](https://docs.docker.com/compose/networking/).
+
+As mentioned above, make sure the directories have **sufficient read, write, and execute permissions** for the users running the services. You can specify the uid:gid in the `docker-compose.yml` if needed.
 
 To ensure stability, the image versions are pinned. If you wish to update a service (e.g. Grafana), simply update the version number in the image tag (image: grafana/grafana:9.3.1) and run the following command: docker-compose pull && docker-compose stop && docker-compose up --force-recreate --build -d && docker image prune. This will pull the new version and recreate the stack. Alternatively, you can update individual containers by stopping and recreating them individually.
 
