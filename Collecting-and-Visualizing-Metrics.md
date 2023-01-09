@@ -94,10 +94,11 @@ scrape_configs:
     static_configs:
       - targets: ['127.0.0.1:9090']
   - job_name: 'certstream'
-    scheme: https
+    # metrics_path defaults to '/metrics'
+    # scheme defaults to 'http'
     static_configs:
-      - targets: ['certstream.example.com']
-
+      # For usage in our docker stack, the target must be the name as the certstream service specified in the docker-compose.yml
+      - targets: ['certstream']
 ```
 
 Enter the IP/port combination or the hostname in the `targets` field. In case your prometheus/grafana stack runs on another machine and you need to connect to the `/metrics` endpoint via https, make sure to add the `scheme: https` to the prometheus config.
@@ -127,9 +128,9 @@ GF_SMTP_FROM_NAME="Grafana Example"
 The whole documentation can be found [here](https://grafana.com/docs/grafana/latest/setup-grafana/configure-grafana/#override-configuration-with-environment-variables).
 
 ### docker-compose
-The final component is the `docker-compose.yml` file, which ties all of our services together into a single, manageable stack. You can find the [docker-compose.yml](https://github.com/d-Rickyy-b/certstream-server-go/blob/master/docker-compose.yml) in the root directory of this GitHub repository.
+The final component is the `docker-compose.yml` file, which ties all of our services together into a single, manageable stack. You can find the [docker-compose.yml](https://github.com/d-Rickyy-b/certstream-server-go/blob/master/docker/docker-compose.metrics.yml) in the *docker* directory of this GitHub repository.
 
-`wget https://raw.githubusercontent.com/d-Rickyy-b/certstream-server-go/master/docker-compose.yml`
+`wget -O docker-compose.yml https://github.com/d-Rickyy-b/certstream-server-go/blob/master/docker/docker-compose.metrics.yml`
 
 Feel free to change the ports to your likings. A comprehensive guide on docker networking can be found in the official [docker docs](https://docs.docker.com/compose/networking/).
 
