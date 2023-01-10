@@ -130,7 +130,9 @@ The whole documentation can be found [here](https://grafana.com/docs/grafana/lat
 ### docker-compose
 The final component is the `docker-compose.yml` file, which ties all of our services together into a single, manageable stack. You can find the [docker-compose.yml](https://github.com/d-Rickyy-b/certstream-server-go/blob/master/docker/docker-compose.metrics.yml) in the *docker* directory of this GitHub repository.
 
-`wget -O docker-compose.yml https://github.com/d-Rickyy-b/certstream-server-go/blob/master/docker/docker-compose.metrics.yml`
+```
+wget -O docker-compose.yml https://raw.githubusercontent.com/d-Rickyy-b/certstream-server-go/master/docker/docker-compose.metrics.yml
+```
 
 Feel free to change the ports to your likings. A comprehensive guide on docker networking can be found in the official [docker docs](https://docs.docker.com/compose/networking/).
 
