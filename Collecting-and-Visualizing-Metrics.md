@@ -13,7 +13,7 @@ You should also have basic network/socket knowledge for setting up the listen ad
 ## Setting up the directories
 Let's begin by creating a new directory that'll hold our configuration and application data. 
 As an example we will use `/opt/prometheus-grafana` as the base directory.
-This directory will contain the docker-compose.yml file, as well as three config directories for application configuration files and two data directories used for persisting and backing up the data (e.g. prometheus db).
+This directory will contain the `docker-compose.yml` file, as well as three config directories for application configuration files and two data directories used for persisting and backing up the data (e.g. prometheus db).
 
 You can use these commands to create empty directories and config files:
 
