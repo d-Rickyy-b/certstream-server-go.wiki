@@ -140,3 +140,15 @@ To ensure stability, the image versions are pinned. If you wish to update a serv
 
 ## Starting our stack
 In order to start the monitoring stack including the certstream service, run `docker-compose up -d` (or `docker compose up -d` on compose v2).
+
+## Setup Grafana
+Upon the initial startup of Grafana, you can log in using the username and password `admin`. You will be prompted to change the password immediately.
+
+To configure the Prometheus data source, navigate to the **Data sources** tab in the settings and click on "Add data source".
+In the **URL** field, enter `http://prometheus:9090` (note that this must be the same name as specified as the service name in the `docker-compose.yml` file).
+
+Finally, you can import the [dashboard](https://grafana.com/grafana/dashboards/17700-certstream/).
+Go to the dashboard page and click on **New** > **Import**. Enter the ID 17700.
+After the stack has been running for some time, you should be rewarded with a dashboard filled with sweet statistics.
+
+![Dashboard View](https://user-images.githubusercontent.com/5798157/211434271-4350766d-2942-4fcb-8fda-f131f3f61cea.png)
