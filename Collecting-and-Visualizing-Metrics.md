@@ -1,5 +1,5 @@
 If you ever ran a server or hosted some application yourself, you probably already understand the value of effective metrics and their visualization.
-When I created this project, I wanted to track how many certificates it processes and identify any errors missed logs.
+When I created this project, I wanted to track how many certificates it processes and identify any errors or missed logs.
 That's why I added support for exporting Prometheus-style metrics.
 
 This document provides a comprehensive guide on setting up a monitoring stack from scratch and integrating certstream-server-go metrics into a Prometheus database for visualization with Grafana.
