@@ -143,7 +143,7 @@ To ensure stability, the image versions are pinned. If you wish to update a serv
 ## Starting our stack
 In order to start the monitoring stack including the certstream service, run `docker-compose up -d` (or `docker compose up -d` on compose v2).
 
-## Setup Grafana
+## Set up Grafana
 Upon the initial startup of Grafana, you can log in using the username and password `admin`. You will be prompted to change the password immediately.
 
 To configure the Prometheus data source, navigate to the **Data sources** tab in the settings and click on "Add data source".
