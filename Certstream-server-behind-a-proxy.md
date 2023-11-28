@@ -3,7 +3,7 @@ One reason might be to have certificate management separated from the actual app
 
 Below you'll find the configuration samples for popular webservers. Since certstream-server-go uses WebSockets, make sure to define the **"Upgrade"** and **"Connection"** headers as seen below.
 
-Note: In the examples the port 8080 is being used. Please make sure you set the interface and port to the values you configured in your `config.yml`.
+Note: In the examples the port 8080 is being used. Make sure you set the interface and port to the values you configured in your `config.yml`.
 
 # nginx
 
