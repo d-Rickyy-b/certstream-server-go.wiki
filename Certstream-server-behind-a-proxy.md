@@ -72,7 +72,7 @@ server {
 # Caddy
 
 ```nginx
-subdomain.domain.com {
+sub.domain.com {
     reverse_proxy 127.0.0.1:8080
 }
 ```
