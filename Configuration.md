@@ -16,12 +16,6 @@ Available config:
 | `lite_url` | string | Websocket endpoint for certificates with all reduced details (no `as_der` and `chain` fields) | `/` |
 | `domains_only_url` | string | Websocket endpoint for domains of the processed certificates only | `/domains-only`|
 
-
-### listen_addr
-**Type:** string
-
-Address for the websocket server to listen on
-
 ## Prometheus
 
 | yaml key | type | Description | Example |
