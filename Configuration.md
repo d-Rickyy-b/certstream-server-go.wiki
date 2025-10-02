@@ -1,4 +1,4 @@
-Learn how to configure your instance of certstream-server-go.
+Learn how to configure your instance of certstream-server-go. To get an idea of all the possible configuration options, please also see the [sample.config.json](https://github.com/d-Rickyy-b/certstream-server-go/blob/master/config.sample.yaml). Keep in mind that the sample config in the master branch might already contain features that are not bundled in a release yet.
 
 ## Webserver
 
@@ -37,5 +37,9 @@ Available config:
 | `additional_logs` | []object | List of additional CT logs to monitor | See sample config |
 | `buffer_sizes` | object | Configuration to overwrite internally used buffer sizes | See sample config |
 | `drop_old_logs` | bool | Drop old logs, no longer advertised via the Google v3 loglist | `true` |
+| `recovery` | object | If enabled, the tool stores a json file that contains all the ct logs and the index of the certificate where the tool was last stopped. That way you can continue scanning from the last processed certificate without losing certificates during the downtime. | See sample config |
+| `recovery.enabled` | bool | Option to enable the recovery feature. | `true` |
+| `recovery.ct_index_file` | string | The file to store the index of the last processed certificate per each ct log | `./ct_index.json` |
+
 
 Check out the [sample configuration](https://github.com/d-Rickyy-b/certstream-server-go/blob/master/config.sample.yaml).
