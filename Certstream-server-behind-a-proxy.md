@@ -1,9 +1,13 @@
-The Go programming language already offers a great webserver, which this project already utilizes. But there are a lot of reasons to run a tool like the certstream server behind another webserver or reverse proxy specifically.
+The Go programming language already offers a great web server, which this project already utilizes. But there are a lot of reasons to run a tool like the certstream server behind another web server or reverse proxy specifically.
 One reason might be to have certificate management separated from the actual applications.
 
-Below you'll find the configuration samples for popular webservers. Since certstream-server-go uses WebSockets, make sure to define the **"Upgrade"** and **"Connection"** headers as seen below.
+Below you'll find the configuration samples for popular web servers. Since certstream-server-go uses WebSockets, make sure to define the **"Upgrade"** and **"Connection"** headers as seen below.
 
-Note: In the examples the port 8080 is being used. Make sure you set the interface and port to the values you configured in your `config.yml`.
+> [!IMPORTANT]
+> Make sure to enable the webserver.real_ip setting in the config.yml file. That way, certstream is able to log the proper IP address used to connect to the service. Otherwise the source ip will be the reverse proxy.
+
+> [!NOTE]
+> In the examples below, the port 8080 is being used as the port certstream is running on. Make sure you set the interface and port to the values you configured in your `config.yml`.
 
 # nginx
 
