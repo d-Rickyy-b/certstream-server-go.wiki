@@ -2,7 +2,7 @@ Learn how to configure your instance of certstream-server-go. To get an idea of 
 
 ## Webserver
 
-Available config:
+The `webserver` config defines how the web server for the certstream service is operating. You can e.g. configure the interface/port the server is running on or you can define a whitelist to allow only certain network devices to connect to the tool.
 
 | yaml key | type | Description | Example |
 |-|-|-|-|
@@ -18,6 +18,8 @@ Available config:
 
 ## Prometheus
 
+The `prometheus` settings configure everything related to the prometheus metrics endpoint that is used to monitor the certstream server.
+
 | yaml key | type | Description | Example |
 |-|-|-|-|
 | `enabled` | bool | Should prometheus metrics be exported? | `true` |
@@ -32,14 +34,20 @@ Available config:
 
 ## General
 
+The `general` settings are used to configure various options such as the buffer sizes in order to make certstream-server-go perform better on slower hardware. Slow clients can lead to queue buildup, which leads to RAM consumption, which could lead to out-of-memory errors, if you run certstream-server-go on a small machine. See also [this comment](https://github.com/d-Rickyy-b/certstream-server-go/issues/53#issuecomment-2752476676).
+
 | yaml key | type | Description | Example |
 |-|-|-|-|
-| `additional_logs` | []object | List of additional CT logs to monitor | See sample config |
-| `buffer_sizes` | object | Configuration to overwrite internally used buffer sizes | See sample config |
-| `drop_old_logs` | bool | Drop old logs, no longer advertised via the Google v3 loglist | `true` |
+| `disable_default_logs` | bool | Option to disable all logs provided via the Google v3 loglist. | `true` |
+| `additional_logs` | []object | List of additional CT logs to monitor. | See sample config |
+| `buffer_sizes` | object | Configuration to overwrite internally used buffer sizes. In case your client is too slow, you'll receive "buffer is full" logs. The best solution for this is either to use a faster client or to upgrade to a stream processing tool like Kafka. | See sample config |
+| `buffer_sizes.websocket` | int | Size of the buffer (# of certificates) used for each individual websocket connection. | `300` |
+| `buffer_sizes.ctlog` | int | Size of the buffer (# of certificates) used for each individual CT Log connection. | `1000` |
+| `buffer_sizes.broadcastmanager` | int | Size of the internal queue (# of certificates) of the broadcast manager. | `10000` |
+| `drop_old_logs` | bool | Drop old logs, no longer advertised via the Google v3 loglist. | `true` |
 | `recovery` | object | If enabled, the tool stores a json file that contains all the ct logs and the index of the certificate where the tool was last stopped. That way you can continue scanning from the last processed certificate without losing certificates during the downtime. | See sample config |
 | `recovery.enabled` | bool | Option to enable the recovery feature. | `true` |
-| `recovery.ct_index_file` | string | The file to store the index of the last processed certificate per each ct log | `./ct_index.json` |
+| `recovery.ct_index_file` | string | The file to store the index of the last processed certificate per each ct log. | `./ct_index.json` |
 
 
 Check out the [sample configuration](https://github.com/d-Rickyy-b/certstream-server-go/blob/master/config.sample.yaml).
