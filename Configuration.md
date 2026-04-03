@@ -1,5 +1,11 @@
 Learn how to configure your instance of certstream-server-go. To get an idea of all the possible configuration options, please also see the [sample.config.json](https://github.com/d-Rickyy-b/certstream-server-go/blob/master/config.sample.yaml). Keep in mind that the sample config in the master branch might already contain features that are not bundled in a release yet.
 
+## Using Environment Variables
+
+Since [v1.9.0](https://github.com/d-Rickyy-b/certstream-server-go/releases/tag/v1.9.0), the certstream server can be configured using environment variables. Configuration parsing and management are handled by [Viper](https://github.com/spf13/viper). Environment variable names are constructed by prefixing `CERTSTREAM_` to the corresponding YAML configuration path, with keys written in uppercase and separated by underscores. For example, to override the `webserver.listen_port` setting, set the environment variable `CERTSTREAM_WEBSERVER_LISTEN_PORT` to your desired value.
+
+Configuration values are applied in the following order of precedence: environment variables > values in the configuration file > default settings
+
 ## Webserver
 
 The `webserver` config defines how the web server for the certstream service is operating. You can e.g. configure the interface/port the server is running on or you can define a whitelist to allow only certain network devices to connect to the tool.
