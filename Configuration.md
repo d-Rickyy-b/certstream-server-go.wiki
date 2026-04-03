@@ -21,6 +21,7 @@ The `webserver` config defines how the web server for the certstream service is 
 | `full_url` | string | Websocket endpoint for certificates with all details | `/full-stream` |
 | `lite_url` | string | Websocket endpoint for certificates with all reduced details (no `as_der` and `chain` fields) | `/` |
 | `domains_only_url` | string | Websocket endpoint for domains of the processed certificates only | `/domains-only`|
+| `compression_enabled` | bool | Specify if the server should attempt to negotiate per message compression (RFC 7692) | `false` |
 
 ## Prometheus
 
